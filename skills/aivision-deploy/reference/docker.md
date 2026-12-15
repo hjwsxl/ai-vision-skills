@@ -143,9 +143,16 @@ images. Keep the selected version and image source fixed across retries.
    host does not prove the external database is empty. Keep non-connection
    settings, including public addresses and ports, in this file. For Deferred
    preparation, omit `OB_MANAGED`, `OB_HOST`, `OB_HOST_PORT`, `OB_USER`,
-   `OB_TENANT`, `OB_TENANT_PASSWORD` and independent DSN/URL overrides. Retain
-   the OceanBase CE backend. Supply the tenant connection only
-   when configuring below. From the durable deployment directory, run:
+   `OB_TENANT`, `OB_TENANT_PASSWORD` and independent DSN/URL overrides.
+   `OB_BACKEND=oceanbase` selects the database backend type. `OB_MANAGED`
+   selects whether the CLI manages the database. The product blueprint defaults
+   `OB_MANAGED` to `true`. Deferred preparation must retain this default. Do not
+   explicitly override it through environment variables or configuration files
+   during preparation. `--defer-db` still starts no database container. When loading the
+   saved Deferred installation, the CLI selects `OB_MANAGED=false` and retains
+   `OB_BACKEND=oceanbase` for the later external connection. Supply that
+   connection only when configuring below. From the durable deployment
+   directory, run:
 
    ```bash
    aiv cast --namespace aivision --workdir "$HOME/.aivision/forge" \
@@ -164,7 +171,9 @@ images. Keep the selected version and image source fixed across retries.
    migrate the application databases. Have the user provide its password
    privately through the execution environment or an owner-readable local file.
    Keep passwords out of chat, command arguments and ordinary logs. The current
-   connection templates accept letters, digits, underscores and hyphens.
+   password interpolation supports passwords containing only letters, digits,
+   underscores and hyphens. This restriction applies to password characters.
+   Other connection parameters retain their own validation rules.
    With `OB_PW` already supplied privately, run:
 
    ```bash

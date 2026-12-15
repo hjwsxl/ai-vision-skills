@@ -168,8 +168,10 @@ and preserve its volumes and ID-bound stop record until the failure is resolved.
 
 ## Prepare Docker before the external database is available
 
-For a fresh distributed Docker product-image installation whose external
-OceanBase MySQL tenant will be supplied later, first run `aiv cast --help` and
+Choose Deferred DB only when the user explicitly wants to prepare a fresh
+distributed Docker product-image installation now and configure external
+OceanBase later. For ordinary deployments, continue with the datastore
+selection below. For Deferred DB, first run `aiv cast --help` and
 confirm that the installed CLI supports both `--defer-db` and `--configure-db`.
 If either flag is missing, use the selected build's supported installation path
 or install a compatible CLI before proceeding. A source PR alone does not
